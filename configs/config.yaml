@@ -1,0 +1,73 @@
+# System Configuration File
+
+# Video Processing
+VIDEO_FPS: 30
+VIDEO_RESOLUTION: [640, 480]
+VIDEO_CODEC: "mp4v"
+FRAME_SKIP: 1  # Process every n frames
+
+# Face Detection
+FACE_DETECTION_MODEL: "mediapipe"  # Options: mediapipe, yolo, retinaface
+FACE_CONFIDENCE_THRESHOLD: 0.5
+MIN_FACE_SIZE: 50  # minimum pixels
+
+# Gaze Estimation
+GAZE_ESTIMATION_MODEL: "mediapipe"
+GAZE_THRESHOLD: 0.3  # Confidence threshold
+GAZE_LEFT_THRESHOLD: -15  # degrees
+GAZE_RIGHT_THRESHOLD: 15  # degrees
+
+# Head Pose Estimation
+HEAD_POSE_MODEL: "mediapipe"
+HEAD_YAW_THRESHOLD: 25  # degrees
+HEAD_PITCH_THRESHOLD: 20  # degrees
+
+# Emotion Recognition
+EMOTION_MODEL: "fer2013"
+EMOTION_CONFIDENCE_THRESHOLD: 0.5
+EMOTIONS: ["angry", "disgust", "fear", "happy", "neutral", "sad", "surprise"]
+
+# Audio Processing
+AUDIO_SAMPLE_RATE: 16000
+AUDIO_FRAME_LENGTH: 0.025  # seconds
+AUDIO_FRAME_SHIFT: 0.010  # seconds
+NAME_CALL_THRESHOLD: 0.6
+PRE_CALL_SILENT_DURATION: 0.5  # seconds before name call
+
+# Response Time Detection
+RESPONSE_TIME_WINDOW: 3.0  # Maximum response time to detect (seconds)
+RESPONSE_TIME_THRESHOLD: 0.15  # Movement threshold
+
+# Temporal Modeling
+LSTM_HIDDEN_SIZE: 128
+LSTM_NUM_LAYERS: 2
+TEMPORAL_WINDOW: 30  # frames
+
+# Scoring System
+GAZE_WEIGHT: 0.25
+HEAD_MOVEMENT_WEIGHT: 0.25
+EMOTION_WEIGHT: 0.20
+RESPONSE_TIME_WEIGHT: 0.30
+
+ATTENTION_SCORE_THRESHOLDS:
+  LOW: 40
+  MODERATE: 70
+  HIGH: 100
+
+# Output
+OUTPUT_VIDEO_CODEC: "mp4v"
+OUTPUT_VISUALIZATION_FIGSIZE: [14, 6]
+REPORT_FORMAT: "pdf"  # Options: pdf, html, json
+
+# System Performance
+USE_GPU: true
+BATCH_SIZE: 4
+NUM_WORKERS: 2
+DEVICE: "cuda"  # Options: cuda, cpu
+
+# Logging
+LOG_LEVEL: "INFO"
+LOG_FILE: "logs/autism_screening.log"
+
+# Ethical & Disclaimer
+MEDICAL_DISCLAIMER: "This system is NOT a diagnostic tool. It is an assistive screening system for behavioral analysis only. Professional diagnosis must be made by qualified healthcare professionals."

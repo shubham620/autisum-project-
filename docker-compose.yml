@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  autism-screening:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    container_name: autism-screening-app
+    
+    ports:
+      - "8501:8501"
+    
+    volumes:
+      # Mount local directories for persistent storage
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+      - ./data:/app/data
+    
+    environment:
+      # Streamlit configuration
+      - STREAMLIT_SERVER_RUNONCE=false
+      - STREAMLIT_CLIENT_SHOWERRORDETAILS=true
+      - STREAMLIT_LOGGER_LEVEL=info
+      
+      # Python configuration
+      - PYTHONUNBUFFERED=1
+      
+      # GPU support (optional)
+      # - CUDA_VISIBLE_DEVICES=0
+    
+    # Resource limits (optional)
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+        reservations:
+          cpus: '2'
+          memory: 4G
+    
+    # GPU support (if using nvidia-docker)
+    # runtime: nvidia
+    
+    stdin_open: true
+    tty: true
+    
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
